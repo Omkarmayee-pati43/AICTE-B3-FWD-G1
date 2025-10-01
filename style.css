@@ -1,0 +1,181 @@
+/* Solo Leveling Inspired Background */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #000000 80%);
+  background-attachment: fixed;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Floating particle aura (mana effect) */
+body::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,212,255,0.2) 1%, transparent 70%);
+  animation: manaFlow 6s infinite linear;
+}
+
+@keyframes manaFlow {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.5; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.7; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.5; }
+}
+
+/* Main container with glowing aura */
+.container {
+  width: 600px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.6), 0 0 60px rgba(0, 150, 255, 0.4);
+  animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #00d4ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #00d4ff, 0 0 30px #0072ff;
+}
+
+/* Task input */
+.task-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid #00d4ff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+.task-input button {
+  padding: 12px 18px;
+  border: none;
+  background: #0072ff;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+}
+
+.task-input button:hover {
+  background: #00d4ff;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #00d4ff, 0 0 40px #0072ff;
+}
+
+/* Task list */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #888;
+  text-shadow: none;
+}
+
+.actions button {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.3s;
+  color: white;
+}
+
+.actions .edit {
+  background: #2196F3;
+  box-shadow: 0 0 10px #2196F3;
+}
+.actions .delete {
+  background: #f44336;
+  box-shadow: 0 0 10px #f44336;
+}
+.actions .toggle {
+  background: #ffa726;
+  box-shadow: 0 0 10px #ffa726;
+}
+
+.actions button:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px #00d4ff, 0 0 40px #0072ff;
+}
+
+/* Progress bar */
+.progress-container {
+  margin-top: 25px;
+}
+
+.progress-bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 20px;
+  width: 0;
+  background: linear-gradient(90deg, #00d4ff, #0072ff);
+  box-shadow: 0 0 20px #00d4ff;
+  transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #00d4ff;
+  text-shadow: 0 0 10px #00d4ff;
+}

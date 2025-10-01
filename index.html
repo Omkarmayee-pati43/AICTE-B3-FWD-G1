@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager with Progress Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>⚔ Task Manager (Solo Leveling Edition)</h2>
+
+    <!-- Task input -->
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter new task...">
+      <input type="datetime-local" id="reminderInput">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <!-- Task list -->
+    <ul id="taskList"></ul>
+
+    <!-- Progress Tracker -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div id="progress" class="progress"></div>
+      </div>
+      <div id="progressText" class="progress-text">0% Completed</div>
+    </div>
+  </div>
+
+  <!-- Notification Sound -->
+  <audio id="reminderSound" src="https://www.soundjay.com/buttons/sounds/beep-07.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+                            </html>
